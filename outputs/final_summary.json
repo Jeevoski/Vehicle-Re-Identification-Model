@@ -1,0 +1,51 @@
+{
+    "participant": "Jeevan George John",
+    "college": "College of Engineering Chengannur",
+    "dataset": "VeRi-776",
+    "model_architecture": "ResNet50 + Embedding Head (512-dim)",
+    "training": {
+        "epochs": 15,
+        "batch_size": 32,
+        "optimizer": "Adam",
+        "learning_rate": "1e-3",
+        "scheduler": "StepLR",
+        "loss": "CrossEntropy (label_smoothing=0.1)",
+        "image_size": 224,
+        "augmentations": [
+            "RandomHorizontalFlip",
+            "ColorJitter",
+            "RandomRotation",
+            "Normalize"
+        ]
+    },
+    "classification_metrics_all_575_classes": {
+        "accuracy": "81.68%",
+        "precision": "84.39%",
+        "f1_score": "80.22%"
+    },
+    "classification_metrics_top_20_classes": {
+        "accuracy": "92.18%",
+        "precision": "93.76%",
+        "f1_score": "93.03%"
+    },
+    "reid_metrics": {
+        "rank1_before_reranking": "64.60%",
+        "mAP_before_reranking": "30.36%",
+        "score_before_reranking": "47.48%",
+        "rank1_after_reranking": "69.43%",
+        "mAP_after_reranking": "35.85%",
+        "score_after_reranking": "52.64%"
+    },
+    "preprocessing": [
+        "Parsed VeRi XML annotations",
+        "Train/Val split (85/15) with stratification",
+        "Image resize to 224x224",
+        "Normalization with ImageNet mean/std",
+        "Data augmentation: flip, jitter, rotation"
+    ],
+    "feature_engineering": [
+        "L2-normalized 512-dim embeddings",
+        "ResNet50 backbone feature extraction",
+        "Re-ranking post-processing (k1=20, k2=6)"
+    ]
+}

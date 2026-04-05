@@ -1,0 +1,22 @@
+==================================================
+VEHICLE RE-ID - EVALUATION METRICS
+==================================================
+
+ALL 575 CLASSES:
+  Accuracy  : 81.68%
+  Precision : 84.39%
+  F1 Score  : 80.22%
+
+TOP 20 CLASSES:
+  Accuracy  : 92.18%
+  Precision : 93.76%
+  F1 Score  : 93.03%
+
+Re-ID Metrics:
+  Rank-1 (before re-ranking): 64.60%
+  mAP    (before re-ranking): 30.36%
+  Score  (before re-ranking): 47.48%
+
+  Rank-1 (after re-ranking) : 69.43%
+  mAP    (after re-ranking) : 35.85%
+  Score  (after re-ranking) : 52.64%
